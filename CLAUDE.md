@@ -6,11 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Personal Claude Code skills, one per `skills/<name>/SKILL.md`. There is no build, lint or test tooling.
 
-Each is installed by a symlink, so edits here take effect in every project:
-
-```
-ln -s "$PWD/skills/<name>" ~/.claude/skills/<name>
-```
+`./install.sh` symlinks each skill into `~/.claude/skills`, so edits here take effect in every project. Run it again after adding a skill, and add the skill to the table in `README.md`.
 
 ## How the skills depend on each other
 

@@ -12,14 +12,17 @@
 
 ## Install
 
-Clone the repository, then run this from its root to link the skills into Claude Code (bash):
+On Linux, clone the repository and run the install script:
 
 ```bash
-mkdir -p ~/.claude/skills
-for skill in "$PWD"/skills/*/; do
-  ln -sn "${skill%/}" ~/.claude/skills/
-done
+git clone https://github.com/KopyTKG/duct-tape.git
+cd duct-tape
+./install.sh
 ```
+
+It links every skill into `~/.claude/skills` (or `$CLAUDE_CONFIG_DIR/skills`). Pass a directory to install elsewhere, for example `./install.sh path/to/project/.claude/skills`. Existing files and links with the same name are skipped, never overwritten.
+
+Keep the clone where it is: the links point into it. If you move it, delete the old links and run the script again.
 
 Start a new Claude Code session to pick them up. Because they are symlinks, edits and `git pull` apply without reinstalling.
 
