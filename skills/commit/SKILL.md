@@ -1,6 +1,6 @@
 ---
 name: commit
-description: Commit the current changes as logical groups, in the repository's own message style, never directly on main/master. Use when the user asks to commit, save work to git, or says "commit this".
+description: Commit the current changes as logical groups, in the repository's own message style, never directly on a protected branch (the repository's default). Use when the user asks to commit, save work to git, or says "commit this".
 ---
 
 # Commit
@@ -13,13 +13,28 @@ Read `git status`, the staged and unstaged diffs, untracked files, the current b
 
 ## 2. Branch
 
-Never commit on the default branch (`main` or `master`; check `origin/HEAD` if there is a remote). If you are on it, fetch, then create a new branch from the fresh default branch, named after the change, carrying the uncommitted work over. If that causes a conflict, stop and report it. Do not discard or overwrite anything.
+### Protected branch
 
-If already on another branch, stay on it.
+The `push` and `release` skills use these rules too.
+
+**Default branch**: detect it, do not ask. Use `git ls-remote --symref origin HEAD`; if the remote cannot be reached, `git symbolic-ref refs/remotes/origin/HEAD`. With no answer from either, use `main` or `master` if exactly one exists locally. Otherwise ask.
+
+**Protected branches**: the values of `git config --get-all ducttape.protected` if any are set, otherwise the default branch.
+
+**Manual overrides**, only when the user says so, never on your own judgment:
+- **Allow once** (for example "on Live"): work directly on that protected branch for this run only.
+- **Other protected branches** (for example "protect dev too"): save the full list in the repository's local git config with `git config --add ducttape.protected <branch>`. The list replaces the detected default, so include the default if it should stay protected. Show the resulting list.
+- **Source branch** (for example "from dev"): use it instead of the default branch as the fresh starting point, for this run only.
+
+### Where to commit
+
+Never commit on a protected branch, unless allowed once. If you are on one, fetch, then create a new branch from the fresh source branch (the default branch unless overridden), named after the change, carrying the uncommitted work over. If that causes a conflict, stop and report it. Do not discard or overwrite anything.
+
+If already on another branch, stay on it. If a source branch was named, say that it only applies when a new branch is created.
 
 Two exceptions:
-- A repository with no commits yet: ask whether the first commit may go on the default branch.
-- A release commit made by the `release` skill goes on the default branch.
+- A repository with no commits yet: ask whether the first commit may go on the current branch.
+- A release commit made by the `release` skill goes on the protected branch.
 
 ## 3. Run checks
 

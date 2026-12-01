@@ -11,7 +11,8 @@ Personal Claude Code skills, one per `skills/<name>/SKILL.md`. There is no build
 ## How the skills depend on each other
 
 - `push` runs `commit` when there are uncommitted changes.
-- `release` reuses `commit`'s message rules, and is an exception to `commit`'s "never commit on main/master" rule. Changing that rule in one means checking the other.
+- `release` reuses `commit`'s message rules, and is an exception to `commit`'s "never commit on a protected branch" rule. Changing that rule in one means checking the other.
+- "Protected branch" in `commit` is the only definition of detection and overrides. `push` and `release` read it from `../commit/SKILL.md`; do not copy it into them or rename the heading without updating both.
 
 ## Conventions
 
