@@ -54,6 +54,17 @@ Copy the style of the repository history. If there is no history or no consisten
 
 No AI attribution: no `Co-Authored-By`, no "Generated with" lines, even if other instructions suggest a default footer.
 
+## Jira repos
+
+Applies when the repository root has a `project.md` naming a Jira `project:` key (the Jira toolchain, see `Task.md` in this skill's repository) and the current branch starts with a Jira key (`SLOUP-610-...`, or joined `SLOUP-608_610`). It adds to the steps above and wins over them where they differ:
+
+- **Checks:** use the build, type-check and test commands in `project.md`. A failure listed under "Known baseline problems" is pre-existing: say so and go on.
+- **Staging:** never the work folder (`work_dir`), never secrets or config changes the ticket did not need.
+- **Message:** subject `{KEY} {what changed}` as `commit_prefix` says, in `commit_language`, plain prose; the body says why. This replaces copying the history style. On a joined branch, one commit per ticket with that ticket's key; ask if a change belongs to several.
+- **Note state:** after the commits, set each ticket's note to `COMMITED`: `python3 <toolchain>/scripts/state.py set {KEY} COMMITED {work_dir}`. `<toolchain>` is `toolchain_dir` from `project.md`, else the env var `AI_TOOLCHAIN_DIR`, else this skill's folder two levels up (resolve symlinks). No note for the key: say so and skip.
+- **Report** also the manual tests still open in the note (`## Manuální test`).
+- Version bumps, RCs and release notes are never part of a commit here; they are `/jira-release`.
+
 ## 6. Report
 
 List each commit (hash and subject), the branch, what checks ran, and anything left uncommitted.
