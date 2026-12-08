@@ -54,11 +54,11 @@ If an item needs UI/UX testing, do not claim it as verified. Hand it to the dev 
 Release handling is **opt-in**. Not every repo versions, bumps or tags; a plain commit never changes a version, writes release notes or creates a tag.
 
 - The repo opts in by having a "Releases" section in `project.md`.
-- The step runs only on request: `/jira-release --rc` (a patch = the next release candidate) or `/jira-release --bump` (a release), or when the dev asks for a patch, an RC or a release in words.
+- The step runs only on request, from the main branch: `/release rc` (a patch = the next release candidate) or `/release X.Y.Z` (a release).
 - Then follow `guides/release-notes.md`. Two kinds of notes: a **patch** is one RC (`X.Y.Z-rc.N`; its notes say what changed in that RC, for the devkits) and a **release** (`X.Y.Z-release`) groups the patches since the last release. Templates: `templates/release-notes-rc.md`, `-release.md`.
 - Order: write the notes, commit them together with the version bump, then tag. Never tag without notes in the tagged commit.
 - Check the store text with `scripts/notes_check.py`; cs-CZ and en-US carry the same bullets.
-- Tagging and pushing a tag are separate, explicit requests from the dev, after the guide's checklist passes.
+- `/release` tags and pushes only after the dev approves its plan and the guide's checklist passes.
 - A release is not a ticket state: the tickets in it keep the normal `state` lifecycle.
 
 ## Done

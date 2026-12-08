@@ -44,3 +44,18 @@ Show the version, changelog entry, changed files and linked issues. Wait for app
 ## 7. Issues
 
 List the linked issues, which ones look resolved and the evidence for each. Close only those the user confirms, with a comment naming the release.
+
+## Repos with a "Releases" section in project.md
+
+Applies when the repository root has a `project.md` with a "Releases" section (the Jira toolchain, see `Task.md` in this skill's repository). It adds to the steps above and wins over them where they differ. `<toolchain>` is `toolchain_dir` from `project.md`, else the env var `AI_TOOLCHAIN_DIR`, else this skill's folder two levels up (resolve symlinks). Read `<toolchain>/Task.md` ("Releases") and follow `<toolchain>/guides/release-notes.md`.
+
+Two kinds, both from the protected branch:
+- `/release rc` - a **patch**: the next release candidate of the current version (patch and RC are the same thing). Read `version` and `rc` (e.g. `2.6.2`, `rc.5`); the next is `rc.6`. With no `rc` field yet, `rc.1` of the version the user names (ask). All three live in `version_file` from `project.md`. Set `rc`, leave `buildNumber` alone (RCs share the version's build number).
+- `/release X.Y.Z` - a **release**: bump `version` and `buildNumber` per the project rules, delete the `rc` field.
+
+Instead of step 4's changelog entry (and in addition to it only if `changelog:` in `project.md` names a file):
+- **Patch:** patch notes from `<toolchain>/templates/release-notes-rc.md`, from the commits since the previous tag: only what changed in this RC, for the devkits to retest. File `<version>-rc<N>.md` in `release_notes_dir`.
+- **Release:** release notes from `<toolchain>/templates/release-notes-release.md`, grouping all patch notes (`<version>-rc*.md`) since the last release into one user-facing list: merge duplicates, drop what users cannot see.
+- Run `python3 <toolchain>/scripts/notes_check.py` on the notes until it passes; every language in `store_languages` carries the same bullets.
+
+Tag with the pattern in `tag_patterns` (e.g. `2.6.2-rc.6`, `2.6.2-release`), never a tag without the notes in the tagged commit. Step 7: the tickets are in Jira, not GitHub/GitLab: list the Jira keys found in the commit subjects instead of closing issues. A release is not a ticket state: the tickets keep their `state`.

@@ -17,6 +17,7 @@ fetch_before_branch: true      # fast-forward only
 
 ## Releases (OPTIONAL - delete this whole section if the repo does not bump versions or tag)
 ```yaml
+version_file: package.json        # holds version, rc and buildNumber
 release_notes_dir: docs/release-notes
 tag_patterns: "X.Y.Z-rc.N (patch), X.Y.Z-release (release)"
 store_languages: [cs-CZ, en-US]   # first one is primary
