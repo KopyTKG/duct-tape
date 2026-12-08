@@ -2,7 +2,7 @@
 
 How to write the notes that go with a version tag of an app (mobile client, store listing). Taken from the ServiceDesk mobile client; the project's own `project.md` and `CLAUDE.md` win where they differ.
 
-**Opt-in:** this applies only to repos with a "Releases" section in `project.md`, and only when the dev asks for it (`/jira-commit --rc` for a patch/RC, `/jira-commit --bump` for a release). A normal commit never bumps, writes notes or tags.
+**Opt-in:** this applies only to repos with a "Releases" section in `project.md`, and only when the dev asks for it (`/jira-release --rc` for a patch/RC, `/jira-release --bump` for a release). A normal commit never bumps, writes notes or tags.
 
 ## Kinds of notes
 

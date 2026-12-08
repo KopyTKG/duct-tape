@@ -34,7 +34,7 @@ Follow `Task.md` ("Interaction" step 4 and "Branching").
 4. `git checkout -b {branch}`. If the branch already exists, ask before reusing it.
 5. Say what changed on main (commit count) and the new branch name in two lines. State stays `PLANNED` until the implementation is done.
 6. Start implementing the plan. Before the first edit, tell the dev in a short message what you are about to change.
-7. When the implementation is finished and verified as far as `project.md` commands allow, set `CODED`: `python3 <toolchain>/scripts/state.py set {KEY} CODED {work_dir}`. Then suggest `/jira-manual-test` and `/jira-commit`; do not commit unasked.
+7. When the implementation is finished and verified as far as `project.md` commands allow, set `CODED`: `python3 <toolchain>/scripts/state.py set {KEY} CODED {work_dir}`. Then suggest `/jira-manual-test` and `/commit`; do not commit unasked.
 
 ## Rules
 - Never `git push`, `reset --hard`, `clean` or `checkout .` here.
