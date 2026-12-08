@@ -2,7 +2,7 @@
 
 How to write the notes that go with a version tag of an app (mobile client, store listing). Taken from the ServiceDesk mobile client; the project's own `project.md` and `CLAUDE.md` win where they differ.
 
-**Opt-in:** this applies only to repos with a "Releases" section in `project.md`, and only when the dev asks for it (`/release rc` for a patch/RC, `/release X.Y.Z` for a release, from the main branch). A normal commit never bumps, writes notes or tags.
+**Opt-in:** this applies only to repos with a "Releases" section in `project.md`, and only when the dev asks for it (`/rc` for a patch/RC, `/release X.Y.Z` for a release, from the main branch). A normal commit never bumps, writes notes or tags.
 
 ## Kinds of notes
 

@@ -50,7 +50,7 @@ List the linked issues, which ones look resolved and the evidence for each. Clos
 Applies when the repository root has a `project.md` with a "Releases" section (the Jira toolchain, see `Task.md` in this skill's repository). It adds to the steps above and wins over them where they differ. `<toolchain>` is `toolchain_dir` from `project.md`, else the env var `AI_TOOLCHAIN_DIR`, else this skill's folder two levels up (resolve symlinks). Read `<toolchain>/Task.md` ("Releases") and follow `<toolchain>/guides/release-notes.md`.
 
 Two kinds, both from the protected branch:
-- `/release rc` - a **patch**: the next release candidate of the current version (patch and RC are the same thing). Read `version` and `rc` (e.g. `2.6.2`, `rc.5`); the next is `rc.6`. With no `rc` field yet, `rc.1` of the version the user names (ask). All three live in `version_file` from `project.md`. Set `rc`, leave `buildNumber` alone (RCs share the version's build number).
+- `/rc` (or `/release rc`) - a **patch**: the next release candidate of the current version (patch and RC are the same thing). Read `version` and `rc` (e.g. `2.6.2`, `rc.5`); the next is `rc.6`. With no `rc` field yet, `rc.1` of the version the user names (ask). All three live in `version_file` from `project.md`. Set `rc`, leave `buildNumber` alone (RCs share the version's build number).
 - `/release X.Y.Z` - a **release**: bump `version` and `buildNumber` per the project rules, delete the `rc` field.
 
 Instead of step 4's changelog entry (and in addition to it only if `changelog:` in `project.md` names a file):

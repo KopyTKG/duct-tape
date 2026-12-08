@@ -6,7 +6,8 @@
 |---|---|---|
 | [commit](skills/commit/SKILL.md) | `/commit`, or Claude picks it up | Runs checks and commits in logical groups, in the repository's message style, on a branch rather than a protected one. In a Jira repo: the ticket key as prefix and the note marked `COMMITED`. No AI attribution. |
 | [push](skills/push/SKILL.md) | `/push` | Commits if needed, syncs with the remote and pushes. Asks before pushing to a protected branch or force-pushing. |
-| [release](skills/release/SKILL.md) | `/release [version]`, `/release rc` | From a clean protected branch: changelog, version files, tag, and linked issues. In a repo with a "Releases" section in `project.md`: RCs and releases with patch / release notes and store text. Waits for approval before publishing. |
+| [release](skills/release/SKILL.md) | `/release [version]` | From a clean protected branch: changelog, version files, tag, and linked issues. In a repo with a "Releases" section in `project.md`: RCs and releases with patch / release notes and store text. Waits for approval before publishing. |
+| [rc](skills/rc/SKILL.md) | `/rc` | Shortcut for `/release rc`: the next release candidate, in a repo with a "Releases" section in `project.md`. |
 | [ugabuga](skills/ugabuga/SKILL.md) | `/ugabuga [what to test]` | Four test passes: developer (low), ape user (low), developer (high), ape user (high). Reports what broke, then asks what to fix. |
 | [redneck](skills/redneck/SKILL.md) | `/redneck [task]` | Fastest hack that works, with every shortcut marked. Safety rules still apply. |
 | [jira-init](skills/jira-init/SKILL.md) | `/jira-init [path]`, or Claude picks it up | Marks a repo's work folder for Jira XML and ticket notes, and makes git ignore it. |
@@ -80,7 +81,7 @@ On a ticket:
 
 1. In the repo: `/jira-init PATH` (or `--here`) marks the work folder, the home of the issue XML and notes. It writes `work_dir` in `project.md` and makes git ignore the folder (`.git/info/exclude` or `.gitignore`). Fill in the rest of `project.md`.
 2. Put the Jira XML into that folder.
-3. `/jira-intake KEY` (parses the XML, estimates, plans, stops for your approval) → `/jira-start KEY` → code → `/jira-manual-test KEY` → `/commit` (in a Jira repo it prefixes the key and marks the note `COMMITED`) → on the main branch, `/release rc` or `/release X.Y.Z` when a patch or release is due (only if the repo opted in). `/jira-status` shows the overview.
+3. `/jira-intake KEY` (parses the XML, estimates, plans, stops for your approval) → `/jira-start KEY` → code → `/jira-manual-test KEY` → `/commit` (in a Jira repo it prefixes the key and marks the note `COMMITED`) → on the main branch, `/rc` or `/release X.Y.Z` when a patch or release is due (only if the repo opted in). `/jira-status` shows the overview.
 4. Without the skills: `python3 <duct-tape>/scripts/xml2note.py work/PROJ-123.xml`.
 
 Flow: XML → note (`NEW`) → estimate (`OPEN`) → plan and overlaps (`PLANNED`) → **dev approves** → fresh main, branch → code (`CODED`) → commit (`COMMITED`) → push on request (`PUSHED`). UI/UX testing is handed to the dev as a manual task in the note.
