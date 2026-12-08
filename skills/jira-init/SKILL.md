@@ -1,14 +1,14 @@
 ---
-name: task-init
-description: Initialise a repo for the task toolchain - mark the work folder, the "home" of its Jira XML files and ticket notes. Sets work_dir in project.md, creates the folder and makes sure git ignores it. Use for "/task-init [path]", "set up tasks in this repo", "set the work folder", or when another task skill finds work_dir missing.
+name: jira-init
+description: Initialise a repo for the Jira toolchain - mark the work folder, the "home" of its Jira XML files and ticket notes. Sets work_dir in project.md, creates the folder and makes sure git ignores it. Use for "/jira-init [path]", "set up tasks in this repo", "set the work folder", or when another Jira skill finds work_dir missing.
 ---
 
-# task-init
+# jira-init
 
-Usage: `/task-init [path]`
-- `/task-init PATH` - initialise the repo for the task toolchain: make PATH the work folder.
-- `/task-init --here` - make the current directory the work folder.
-- `/task-init` (no path) - if `work_dir` is already set, show its health (read-only); if not, propose a default (`work/` at the repo root) and ask before using it.
+Usage: `/jira-init [path]`
+- `/jira-init PATH` - initialise the repo for the Jira toolchain: make PATH the work folder.
+- `/jira-init --here` - make the current directory the work folder.
+- `/jira-init` (no path) - if `work_dir` is already set, show its health (read-only); if not, propose a default (`work/` at the repo root) and ask before using it.
 
 ## First
 
@@ -33,9 +33,9 @@ Usage: `/task-init [path]`
    Append `{dir}/` to the chosen file. Never edit both.
 5. **Write `work_dir` in `project.md`.**
    - Exists: change only the `work_dir:` line; keep the rest and the comment.
-   - Missing: ask whether to create it from `<toolchain>/templates/project.md` (same rules as the "First" step of the other task skills: prefill from the repo, ask for the rest, never invent). Write it only after the dev agrees.
+   - Missing: ask whether to create it from `<toolchain>/templates/project.md` (same rules as the "First" step of the other Jira skills: prefill from the repo, ask for the rest, never invent). Write it only after the dev agrees.
 6. **Loose files.** If Jira XML files (`*.xml` with an `<rss`) sit elsewhere in the repo, list them and offer to move them in. Move only what the dev names; never overwrite a file with the same name.
-7. **Report in a few lines:** the work folder, the ignore rule used, what `project.md` now says, and the next step (`/task-intake KEY` for XML already inside).
+7. **Report in a few lines:** the work folder, the ignore rule used, what `project.md` now says, and the next step (`/jira-intake KEY` for XML already inside).
 
 ## Rules
 - One work folder per repo. If `work_dir` is already set to another path, show both and ask before changing it; do not move existing notes unasked.

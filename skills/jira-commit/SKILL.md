@@ -1,9 +1,9 @@
 ---
-name: task-commit
-description: Commit the finished ticket work on its branch with a Czech message prefixed by the Jira key from the branch name, excluding the work folder, and mark the note COMMITED. Use for "/task-commit", "commit it", "commit the ticket". Flags --rc (a patch = next RC) and --bump (a release grouping the patches) also bump the version and write release notes; off by default.
+name: jira-commit
+description: Commit the finished ticket work on its branch with a Czech message prefixed by the Jira key from the branch name, excluding the work folder, and mark the note COMMITED. Use for "/jira-commit", "commit it", "commit the ticket". Flags --rc (a patch = next RC) and --bump (a release grouping the patches) also bump the version and write release notes; off by default.
 ---
 
-# task-commit
+# jira-commit
 
 ## First
 
@@ -14,7 +14,7 @@ description: Commit the finished ticket work on its branch with a Czech message 
    If none works, tell the dev and stop.
 2. Read the repo's `project.md`. If it is missing, ask the dev whether to create it from `<toolchain>/templates/project.md`: prefill what the repo shows (main branch, build commands, work folder candidates), ask for the rest, write it only after the dev agrees, then continue. Never invent values.
 3. Read `<toolchain>/Task.md`; its rules win over this skill.
-4. `work_dir` in `project.md` is the home of the issue XML and notes. If it is missing or the folder does not exist, run `/task-init` first (`task-status`: just report it).
+4. `work_dir` in `project.md` is the home of the issue XML and notes. If it is missing or the folder does not exist, run `/jira-init` first (`jira-status`: just report it).
 
 Follow `Task.md` ("Branching", "Done"). Never pushes.
 
@@ -32,9 +32,9 @@ Follow `Task.md` ("Branching", "Done"). Never pushes.
 
 ## Flags: `--rc` and `--bump` (opt-in release step)
 Usage:
-- `/task-commit` - plain commit.
-- `/task-commit --rc` - a **patch**: the next release candidate of the current version. Patch and RC are the same thing here.
-- `/task-commit --bump` - a **release**: groups the patches (RCs) since the last release.
+- `/jira-commit` - plain commit.
+- `/jira-commit --rc` - a **patch**: the next release candidate of the current version. Patch and RC are the same thing here.
+- `/jira-commit --bump` - a **release**: groups the patches (RCs) since the last release.
 
 Without a flag, this skill never changes `version`, `rc` or `buildNumber`, never writes release notes and never creates a tag, whatever the project is. Many repos do not release per commit; that is the default. Both flags need a "Releases" section in `project.md`; without it say so and stop. If both flags are given, stop and ask which one is meant.
 

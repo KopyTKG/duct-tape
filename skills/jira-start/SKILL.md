@@ -1,9 +1,9 @@
 ---
-name: task-start
-description: After the dev approved the plan, update the main branch and create the ticket's branch (single or joined). Use for "/task-start KEY", "approved, go", "create the branch for KEY". Refuses to run without an approved plan or with a dirty working tree.
+name: jira-start
+description: After the dev approved the plan, update the main branch and create the ticket's branch (single or joined). Use for "/jira-start KEY", "approved, go", "create the branch for KEY". Refuses to run without an approved plan or with a dirty working tree.
 ---
 
-# task-start
+# jira-start
 
 ## First
 
@@ -14,7 +14,7 @@ description: After the dev approved the plan, update the main branch and create 
    If none works, tell the dev and stop.
 2. Read the repo's `project.md`. If it is missing, ask the dev whether to create it from `<toolchain>/templates/project.md`: prefill what the repo shows (main branch, build commands, work folder candidates), ask for the rest, write it only after the dev agrees, then continue. Never invent values.
 3. Read `<toolchain>/Task.md`; its rules win over this skill.
-4. `work_dir` in `project.md` is the home of the issue XML and notes. If it is missing or the folder does not exist, run `/task-init` first (`task-status`: just report it).
+4. `work_dir` in `project.md` is the home of the issue XML and notes. If it is missing or the folder does not exist, run `/jira-init` first (`jira-status`: just report it).
 
 Follow `Task.md` ("Interaction" step 4 and "Branching").
 
@@ -34,7 +34,7 @@ Follow `Task.md` ("Interaction" step 4 and "Branching").
 4. `git checkout -b {branch}`. If the branch already exists, ask before reusing it.
 5. Say what changed on main (commit count) and the new branch name in two lines. State stays `PLANNED` until the implementation is done.
 6. Start implementing the plan. Before the first edit, tell the dev in a short message what you are about to change.
-7. When the implementation is finished and verified as far as `project.md` commands allow, set `CODED`: `python3 <toolchain>/scripts/state.py set {KEY} CODED {work_dir}`. Then suggest `/task-manual-test` and `/task-commit`; do not commit unasked.
+7. When the implementation is finished and verified as far as `project.md` commands allow, set `CODED`: `python3 <toolchain>/scripts/state.py set {KEY} CODED {work_dir}`. Then suggest `/jira-manual-test` and `/jira-commit`; do not commit unasked.
 
 ## Rules
 - Never `git push`, `reset --hard`, `clean` or `checkout .` here.

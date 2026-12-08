@@ -9,12 +9,12 @@
 | [release](skills/release/SKILL.md) | `/release [version]` | From a clean protected branch: changelog, version files, tag, and linked issues. Waits for approval before publishing. |
 | [ugabuga](skills/ugabuga/SKILL.md) | `/ugabuga [what to test]` | Four test passes: developer (low), ape user (low), developer (high), ape user (high). Reports what broke, then asks what to fix. |
 | [redneck](skills/redneck/SKILL.md) | `/redneck [task]` | Fastest hack that works, with every shortcut marked. Safety rules still apply. |
-| [task-init](skills/task-init/SKILL.md) | `/task-init [path]`, or Claude picks it up | Marks a repo's work folder for Jira XML and ticket notes, and makes git ignore it. |
-| [task-intake](skills/task-intake/SKILL.md) | `/task-intake KEY`, or Claude picks it up | Jira RSS XML to an Obsidian note with estimate, plan and overlap table; stops for approval. |
-| [task-start](skills/task-start/SKILL.md) | `/task-start KEY`, or Claude picks it up | After approval: fresh main branch, then the ticket's branch. |
-| [task-manual-test](skills/task-manual-test/SKILL.md) | `/task-manual-test KEY`, or Claude picks it up | The UI checks the dev must do by hand: route, component, steps, expected result. |
-| [task-commit](skills/task-commit/SKILL.md) | `/task-commit [--rc\|--bump]`, or Claude picks it up | Commits the ticket work with the Jira key; optional version bump and release notes. |
-| [task-status](skills/task-status/SKILL.md) | `/task-status`, or Claude picks it up | Where every ticket stands and what waits for the dev. |
+| [jira-init](skills/jira-init/SKILL.md) | `/jira-init [path]`, or Claude picks it up | Marks a repo's work folder for Jira XML and ticket notes, and makes git ignore it. |
+| [jira-intake](skills/jira-intake/SKILL.md) | `/jira-intake KEY`, or Claude picks it up | Jira RSS XML to an Obsidian note with estimate, plan and overlap table; stops for approval. |
+| [jira-start](skills/jira-start/SKILL.md) | `/jira-start KEY`, or Claude picks it up | After approval: fresh main branch, then the ticket's branch. |
+| [jira-manual-test](skills/jira-manual-test/SKILL.md) | `/jira-manual-test KEY`, or Claude picks it up | The UI checks the dev must do by hand: route, component, steps, expected result. |
+| [jira-commit](skills/jira-commit/SKILL.md) | `/jira-commit [--rc\|--bump]`, or Claude picks it up | Commits the ticket work with the Jira key; optional version bump and release notes. |
+| [jira-status](skills/jira-status/SKILL.md) | `/jira-status`, or Claude picks it up | Where every ticket stands and what waits for the dev. |
 | [mentor](skills/mentor/SKILL.md) | `/mentor [path]`, or Claude picks it up | Linked code docs for any app: a page per file, uses / used-by graph, folder indexes. Asks only what the code cannot answer. |
 
 ## Protected branch
@@ -41,7 +41,7 @@ cd duct-tape
 
 It links every skill into `~/.claude/skills` (or `$CLAUDE_CONFIG_DIR/skills`). Pass a directory to install elsewhere, for example `./install.sh path/to/project/.claude/skills`. Existing files and links with the same name are skipped, never overwritten.
 
-Keep the clone where it is: the links point into it, and the task skills and `mentor` read `Task.md`, `scripts/`, `templates/` and `guides/` from it. If you move it, delete the old links and run the script again.
+Keep the clone where it is: the links point into it, and the Jira skills and `mentor` read `Task.md`, `scripts/`, `templates/` and `guides/` from it. If you move it, delete the old links and run the script again.
 
 Start a new Claude Code session to pick them up. Because they are symlinks, edits and `git pull` apply without reinstalling.
 
@@ -49,7 +49,7 @@ To remove one, delete its link, for example `rm ~/.claude/skills/redneck`.
 
 ### Per project (subtree, shared with a team)
 
-For the task workflow in a team repo, pull the repository in as a subtree so everyone gets the same version:
+For the Jira workflow in a team repo, pull the repository in as a subtree so everyone gets the same version:
 
 ```bash
 git subtree add --prefix=duct-tape https://github.com/KopyTKG/duct-tape.git Live --squash
@@ -61,9 +61,9 @@ cat duct-tape/templates/CLAUDE.snippet.md >> CLAUDE.md   # set <TOOLCHAIN_DIR> t
 
 Update with `git subtree pull --prefix=duct-tape https://github.com/KopyTKG/duct-tape.git Live --squash`. Without symlinks (for example on Windows), copy `skills/*` into `.claude/skills/` instead.
 
-## Task toolchain
+## Jira toolchain
 
-The `task-*` skills take Jira tickets from an RSS XML export to a committed branch, tracking progress in Obsidian notes. `Task.md` is the workflow contract they follow. Each repo that uses them needs a `project.md` (work folder, branch rules, build commands); the skills offer to create it from `templates/project.md` on first use. They find this repository through `toolchain_dir` in `project.md`, the env var `AI_TOOLCHAIN_DIR`, or their own symlink.
+The `jira-*` skills take Jira tickets from an RSS XML export to a committed branch, tracking progress in Obsidian notes. `Task.md` is the workflow contract they follow. Each repo that uses them needs a `project.md` (work folder, branch rules, build commands); the skills offer to create it from `templates/project.md` on first use. They find this repository through `toolchain_dir` in `project.md`, the env var `AI_TOOLCHAIN_DIR`, or their own symlink.
 
 | Path | Purpose |
 |------|---------|
@@ -79,9 +79,9 @@ The `task-*` skills take Jira tickets from an RSS XML export to a committed bran
 
 On a ticket:
 
-1. In the repo: `/task-init PATH` (or `--here`) marks the work folder, the home of the issue XML and notes. It writes `work_dir` in `project.md` and makes git ignore the folder (`.git/info/exclude` or `.gitignore`). Fill in the rest of `project.md`.
+1. In the repo: `/jira-init PATH` (or `--here`) marks the work folder, the home of the issue XML and notes. It writes `work_dir` in `project.md` and makes git ignore the folder (`.git/info/exclude` or `.gitignore`). Fill in the rest of `project.md`.
 2. Put the Jira XML into that folder.
-3. `/task-intake KEY` (parses the XML, estimates, plans, stops for your approval) → `/task-start KEY` → code → `/task-manual-test KEY` → `/task-commit` (`--rc` for a patch, `--bump` for a release, only if the repo opted in). `/task-status` shows the overview.
+3. `/jira-intake KEY` (parses the XML, estimates, plans, stops for your approval) → `/jira-start KEY` → code → `/jira-manual-test KEY` → `/jira-commit` (`--rc` for a patch, `--bump` for a release, only if the repo opted in). `/jira-status` shows the overview.
 4. Without the skills: `python3 <duct-tape>/scripts/xml2note.py work/PROJ-123.xml`.
 
 Flow: XML → note (`NEW`) → estimate (`OPEN`) → plan and overlaps (`PLANNED`) → **dev approves** → fresh main, branch → code (`CODED`) → commit (`COMMITED`) → push on request (`PUSHED`). UI/UX testing is handed to the dev as a manual task in the note.
@@ -103,9 +103,9 @@ Page states: `STUB → ANALYZED → CRAWLED → WRITTEN → LINKED`. A rerun con
 
 ## Requirements
 
-- `git` for `commit`, `push`, `release` and the task skills.
+- `git` for `commit`, `push`, `release` and the Jira skills.
 - `gh` (GitHub) or `glab` (GitLab), authenticated, for linking and closing issues in `release`. Without it, that step is skipped.
-- `python3` (stdlib only) for the task skills' scripts and `mentor`.
+- `python3` (stdlib only) for the Jira skills' scripts and `mentor`.
 
 ## License
 

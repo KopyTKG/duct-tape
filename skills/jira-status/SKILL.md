@@ -1,9 +1,9 @@
 ---
-name: task-status
-description: Show where every ticket stands - state, estimate, branch, open manual tests and what is waiting on the dev. Use for "/task-status", "where are we", "what's waiting for me", "overview of tickets".
+name: jira-status
+description: Show where every ticket stands - state, estimate, branch, open manual tests and what is waiting on the dev. Use for "/jira-status", "where are we", "what's waiting for me", "overview of tickets".
 ---
 
-# task-status
+# jira-status
 
 ## First
 
@@ -14,9 +14,9 @@ description: Show where every ticket stands - state, estimate, branch, open manu
    If none works, tell the dev and stop.
 2. Read the repo's `project.md`. If it is missing, ask the dev whether to create it from `<toolchain>/templates/project.md`: prefill what the repo shows (main branch, build commands, work folder candidates), ask for the rest, write it only after the dev agrees, then continue. Never invent values.
 3. Read `<toolchain>/Task.md`; its rules win over this skill.
-4. `work_dir` in `project.md` is the home of the issue XML and notes. If it is missing or the folder does not exist, run `/task-init` first (`task-status`: just report it).
+4. `work_dir` in `project.md` is the home of the issue XML and notes. If it is missing or the folder does not exist, run `/jira-init` first (`jira-status`: just report it).
 
-Read-only. Changes nothing. If `project.md` is missing, say so and stop; do not create it here (use another task skill for that).
+Read-only. Changes nothing. If `project.md` is missing, say so and stop; do not create it here (use another Jira skill for that).
 
 ## Steps
 1. `python3 <toolchain>/scripts/state.py list {work_dir}` for key, state, estimate and title.
