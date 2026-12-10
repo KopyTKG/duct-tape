@@ -15,7 +15,7 @@ Read `git status`, the staged and unstaged diffs, untracked files, the current b
 
 ### Protected branch
 
-The `push` and `release` skills use these rules too.
+The `push`, `release` and `merge` skills use these rules too.
 
 **Default branch**: detect it, do not ask. Use `git ls-remote --symref origin HEAD`; if the remote cannot be reached, `git symbolic-ref refs/remotes/origin/HEAD`. With no answer from either, use `main` or `master` if exactly one exists locally. Otherwise ask.
 
