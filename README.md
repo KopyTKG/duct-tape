@@ -1,14 +1,17 @@
 # duct-tape
 
-[Claude Code](https://claude.com/claude-code) skills for committing, pushing, releasing, breaking things and quick hacks, plus a Jira ticket workflow and linked code docs.
+[Claude Code](https://claude.com/claude-code) skills for committing, pushing, merging, reviewing, releasing, breaking things and quick hacks, plus a Jira ticket workflow and linked code docs.
 
 | Skill | Run | What it does |
 |---|---|---|
 | [commit](skills/commit/SKILL.md) | `/commit`, or Claude picks it up | Runs checks and commits in logical groups, in the repository's message style, on a branch rather than a protected one. In a Jira repo: the ticket key as prefix and the note marked `COMMITED`. No AI attribution. |
 | [push](skills/push/SKILL.md) | `/push` | Commits if needed, syncs with the remote and pushes. Asks before pushing to a protected branch or force-pushing. |
+| [merge](skills/merge/SKILL.md) | `/merge <source> [into <target>]` | Updates both branches from the remote, then merges with a merge commit. Asks before merging into a protected branch, stops on conflicts, offers to delete the source. Never pushes. |
+| [review](skills/review/SKILL.md) | `/review [instructions]` | Fresh-eyes review of the branch since it left its source, plus uncommitted changes, by a subagent with no session context. Bugs, leftovers, missing tests or docs by severity; asks which to fix. |
 | [release](skills/release/SKILL.md) | `/release [version]` | From a clean protected branch: changelog, version files, tag, and linked issues. In a repo with a "Releases" section in `project.md`: RCs and releases with patch / release notes and store text. Waits for approval before publishing. |
 | [rc](skills/rc/SKILL.md) | `/rc` | Shortcut for `/release rc`: the next release candidate, in a repo with a "Releases" section in `project.md`. |
 | [ugabuga](skills/ugabuga/SKILL.md) | `/ugabuga [what to test]` | Four test passes: developer (low), ape user (low), developer (high), ape user (high). Reports what broke, then asks what to fix. |
+| [fullreview](skills/fullreview/SKILL.md) | `/fullreview [focus]` | Refreshes the `mentor` docs for the changed files, then `review`, then the four `ugabuga` passes on the whole app, changed areas first, each pass in its own subagent. Tries to reproduce the review findings; one merged report with stale docs flagged, then asks what to fix. |
 | [redneck](skills/redneck/SKILL.md) | `/redneck [task]` | Fastest hack that works, with every shortcut marked. Safety rules still apply. |
 | [jira-init](skills/jira-init/SKILL.md) | `/jira-init [path]`, or Claude picks it up | Marks a repo's work folder for Jira XML and ticket notes, and makes git ignore it. |
 | [jira-intake](skills/jira-intake/SKILL.md) | `/jira-intake KEY`, or Claude picks it up | Jira RSS XML to an Obsidian note with estimate, plan and overlap table; stops for approval. |
@@ -19,7 +22,7 @@
 
 ## Protected branch
 
-`commit`, `push` and `release` protect the remote's default branch, whatever it is called. Override it by saying so:
+`commit`, `push`, `merge` and `release` protect the remote's default branch, whatever it is called. Override it by saying so:
 
 | Override | Example | Lasts |
 |---|---|---|
@@ -103,7 +106,7 @@ Page states: `STUB → ANALYZED → CRAWLED → WRITTEN → LINKED`. A rerun con
 
 ## Requirements
 
-- `git` for `commit`, `push`, `release` and the Jira skills.
+- `git` for `commit`, `push`, `merge`, `review`, `release` and the Jira skills.
 - `gh` (GitHub) or `glab` (GitLab), authenticated, for linking and closing issues in `release`. Without it, that step is skipped.
 - `python3` (stdlib only) for the Jira skills' scripts and `mentor`.
 
